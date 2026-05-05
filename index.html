@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paint & Property Services — South Florida</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment:{ DEFAULT: '#EDE5D8', light: '#F5F0EC', dark: '#E6DDCE' },
+            charcoal: { DEFAULT: '#2D2926', deep: '#221F1C', mid: '#38332F' },
+            champ:    { DEFAULT: '#C9A87C', dark: '#B8955E', light: '#E0C9A4' },
+            sage:     { DEFAULT: '#A8B5A0', light: '#C4BAB0', pale: '#E2E8E0' },
+          },
+          fontFamily: {
+            display: ['"Libre Baskerville"', 'Georgia', 'serif'],
+            body:    ['Jost', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    /* ─── Base ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Jost', system-ui, sans-serif; font-weight: 300; background: #EDE5D8; color: #2D2926; overflow-x: hidden; }
+
+    /* ─── Grain ──────────────────────────────────────────── */
+    .grain::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+
+    /* ─── Typography ─────────────────────────────────────── */
+    .display-xl  { font-family: 'Libre Baskerville', Georgia, serif; font-weight: 300; font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: 1.06; letter-spacing: -0.01em; }
+    .display-lg  { font-family: 'Libre Baskerville', Georgia, serif; font-weight: 300; font-size: clamp(2rem, 4vw, 3.4rem);   line-height: 1.1;  letter-spacing: -0.01em; }
+    .display-md  { font-family: 'Libre Baskerville', Georgia, serif; font-weight: 300; font-size: clamp(1.3rem, 2.5vw, 2rem); line-height: 1.2;  letter-spacing: -0.005em; }
+    .display-sm  { font-family: 'Libre Baskerville', Georgia, serif; font-weight: 400; font-size: clamp(1.05rem, 1.8vw, 1.4rem); line-height: 1.3; }
+    .body-copy   { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 0.95rem; line-height: 1.8; color: rgba(45,41,38,0.65); text-align: justify; }
+    .label-caps  { font-family: 'Jost', sans-serif; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: #C9A87C; }
+    .blush-text  { color: #C9A87C; }
+    .charcoal-text { color: #2D2926; }
+    .teal-text   { color: #C9A87C; }
+
+    /* ─── Shadows ─────────────────────────────────────────── */
+    .shadow-blush { box-shadow: 0 4px 24px rgba(201,168,124,0.18), 0 1px 4px rgba(201,168,124,0.1); }
+    .shadow-card  { box-shadow: 0 2px 16px rgba(45,41,38,0.07), 0 1px 4px rgba(45,41,38,0.04); }
+    .shadow-lift  { box-shadow: 0 8px 40px rgba(45,41,38,0.1), 0 2px 8px rgba(45,41,38,0.05); }
+
+    /* ─── Nav ─────────────────────────────────────────────── */
+    #nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; transition: background 0.4s, box-shadow 0.4s; background: rgba(237,229,216,0.93); backdrop-filter: blur(12px); }
+    #nav.scrolled { box-shadow: 0 1px 0 rgba(45,41,38,0.1), 0 4px 24px rgba(45,41,38,0.08); }
+
+    .nav-link { font-family: 'Jost', sans-serif; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #2D2926; transition: color 0.2s; position: relative; }
+    .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 1px; background: #C9A87C; transform: scaleX(0); transition: transform 0.25s cubic-bezier(0.4,0,0.2,1); transform-origin: left; }
+    .nav-link:hover { color: #C9A87C; }
+    .nav-link:hover::after { transform: scaleX(1); }
+
+    /* ─── Buttons ─────────────────────────────────────────── */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: #2D2926; color: #EDE5D8;
+      font-family: 'Jost', sans-serif; font-weight: 500; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 0.9rem 2rem; border-radius: 0;
+      box-shadow: 0 4px 20px rgba(45,41,38,0.22);
+      transition: transform 0.18s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.18s ease, background 0.2s;
+    }
+    .btn-primary:hover  { transform: translateY(-2px); background: #221F1C; box-shadow: 0 8px 32px rgba(45,41,38,0.3); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary:focus-visible { outline: 2px solid #C9A87C; outline-offset: 3px; }
+
+    .btn-blush {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: #C9A87C; color: #fff;
+      font-family: 'Jost', sans-serif; font-weight: 500; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 0.9rem 2rem; border-radius: 0;
+      box-shadow: 0 4px 20px rgba(201,168,124,0.3);
+      transition: transform 0.18s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.18s ease, background 0.2s;
+    }
+    .btn-blush:hover  { transform: translateY(-2px); background: #B8955E; box-shadow: 0 8px 32px rgba(201,168,124,0.4); }
+    .btn-blush:active { transform: translateY(0); }
+    .btn-blush:focus-visible { outline: 2px solid #2D2926; outline-offset: 3px; }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border: 1px solid rgba(45,41,38,0.3); color: #2D2926;
+      font-family: 'Jost', sans-serif; font-weight: 500; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 0.9rem 2rem; border-radius: 0;
+      transition: background 0.2s, border-color 0.2s, transform 0.18s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .btn-outline:hover  { background: rgba(45,41,38,0.05); border-color: #2D2926; transform: translateY(-2px); }
+    .btn-outline:active { transform: translateY(0); }
+
+    .btn-outline-light {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border: 1px solid rgba(237,229,216,0.35); color: #EDE5D8;
+      font-family: 'Jost', sans-serif; font-weight: 500; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 0.9rem 2rem; border-radius: 0;
+      transition: background 0.2s, border-color 0.2s, transform 0.18s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .btn-outline-light:hover { background: rgba(237,229,216,0.08); border-color: rgba(237,229,216,0.6); transform: translateY(-2px); }
+
+    /* ─── Cards ───────────────────────────────────────────── */
+    .service-card {
+      background: #F5F0EC; border: 0.5px solid rgba(45,41,38,0.1); border-radius: 0;
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), border-color 0.25s, box-shadow 0.25s;
+    }
+    .service-card:hover { transform: translateY(-4px); border-color: #C9A87C; box-shadow: 0 12px 40px rgba(45,41,38,0.08), 0 4px 12px rgba(201,168,124,0.1); }
+
+    .project-card { position: relative; overflow: hidden; border-radius: 0; transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+    .project-card:hover { transform: translateY(-4px); }
+    .project-card img { transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .project-card:hover img { transform: scale(1.05); }
+    .project-card .overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(45,41,38,0.88) 0%, rgba(45,41,38,0.2) 55%, transparent 100%); }
+
+    .testimonial-card { background: #F5F0EC; border: 0.5px solid rgba(45,41,38,0.1); border-radius: 0; }
+
+    /* ─── Section dividers ───────────────────────────────── */
+    .blush-rule { height: 1px; background: linear-gradient(to right, transparent, #C9A87C 30%, #C9A87C 70%, transparent); opacity: 0.4; }
+    .light-rule  { height: 1px; background: linear-gradient(to right, transparent, rgba(237,229,216,0.4) 30%, rgba(237,229,216,0.4) 70%, transparent); }
+
+    /* ─── Stats ───────────────────────────────────────────── */
+    .stat-num { font-family: 'Libre Baskerville', serif; font-weight: 300; font-size: 2.6rem; line-height: 1; letter-spacing: -0.02em; color: #C9A87C; }
+
+    /* ─── Process step ────────────────────────────────────── */
+    .step-num { font-family: 'Libre Baskerville', serif; font-weight: 300; font-size: 5rem; line-height: 1; letter-spacing: -0.04em; color: rgba(237,229,216,0.1); }
+
+    /* ─── Mobile menu ─────────────────────────────────────── */
+    #mobile-menu { transition: opacity 0.25s, transform 0.25s; }
+    #mobile-menu.hidden { opacity: 0; pointer-events: none; transform: translateY(-8px); }
+
+    /* ─── Spacing ─────────────────────────────────────────── */
+    .section-pad { padding: clamp(4rem, 10vw, 7rem) clamp(1.5rem, 6vw, 5rem); }
+
+    /* ─── Scroll fade-in ──────────────────────────────────── */
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.65s cubic-bezier(0.4,0,0.2,1), transform 0.65s cubic-bezier(0.4,0,0.2,1); }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── Glow ────────────────────────────────────────────── */
+    .glow { position: absolute; border-radius: 50%; filter: blur(100px); pointer-events: none; }
+
+    /* ─── Form ─────────────────────────────────────────────── */
+    .form-input {
+      width: 100%; background: rgba(237,229,216,0.06); border: 0; border-bottom: 1px solid rgba(237,229,216,0.2);
+      color: #EDE5D8; padding: 0.85rem 0;
+      font-family: 'Jost', sans-serif; font-size: 0.88rem; font-weight: 300;
+      transition: border-color 0.2s; outline: none;
+    }
+    .form-input::placeholder { color: rgba(237,229,216,0.25); }
+    .form-input:focus { border-color: #C9A87C; }
+    .form-input option { background: #2D2926; color: #EDE5D8; }
+    .form-label { font-family: 'Jost', sans-serif; font-size: 0.65rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(237,229,216,0.4); margin-bottom: 0.3rem; display: block; }
+
+    .stars { color: #C9A87C; letter-spacing: 2px; }
+    [id] { scroll-margin-top: 80px; }
+
+    /* ─── Google badge ────────────────────────────────────── */
+    .google-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: #F5F0EC; border: 0.5px solid rgba(45,41,38,0.12); border-radius: 0;
+      padding: 0.4rem 0.9rem; box-shadow: 0 2px 8px rgba(45,41,38,0.06);
+    }
+
+    /* ─── Icon box ────────────────────────────────────────── */
+    .icon-box { width: 44px; height: 44px; background: rgba(201,168,124,0.08); border: 0.5px solid rgba(201,168,124,0.2); border-radius: 0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    /* ─── Section bg variants ─────────────────────────────── */
+    .bg-offwhite   { background: #EDE5D8; }
+    .bg-offwhite-l { background: #F5F0EC; }
+    .bg-charcoal   { background: #2D2926; }
+    .bg-teal       { background: #2D2926; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════════ -->
+<nav id="nav" class="py-4 px-6 lg:px-12">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+
+    <a href="#" class="flex-shrink-0 flex items-center gap-3" aria-label="Paint & Property Services Home">
+      <!-- Diamond P mark — primary variant (on light) -->
+      <svg width="38" height="38" viewBox="0 0 60 60" fill="none">
+        <path d="M30 3 L57 30 L30 57 L3 30 Z" fill="#2D2926"/>
+        <text x="30" y="34" text-anchor="middle" font-family="'Libre Baskerville', Georgia, serif" font-size="22" font-weight="400" fill="#EDE5D8">P</text>
+      </svg>
+      <div style="border-left:0.5px solid rgba(45,41,38,0.18);padding-left:12px">
+        <div style="font-family:'Libre Baskerville',Georgia,serif;font-size:12px;font-weight:400;letter-spacing:0.12em;color:#2D2926;line-height:1.25">PAINT &amp; <em style="font-style:italic;color:#C9A87C">PROPERTY</em></div>
+        <div style="font-family:'Jost',sans-serif;font-size:6px;letter-spacing:0.44em;text-transform:uppercase;color:rgba(45,41,38,0.38);margin-top:3px">S E R V I C E S</div>
+      </div>
+    </a>
+
+    <div class="hidden lg:flex items-center gap-8">
+      <a href="#services"     class="nav-link">Services</a>
+      <a href="#work"         class="nav-link">Our Work</a>
+      <a href="#why-us"       class="nav-link">Why Us</a>
+      <a href="#process"      class="nav-link">Process</a>
+      <a href="#testimonials" class="nav-link">Reviews</a>
+    </div>
+
+    <div class="hidden lg:flex items-center gap-4">
+      <a href="tel:+19738706279" style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:400;color:#2D2926;letter-spacing:0.04em">
+        <span style="color:#C9A87C">&#9742;</span> (973) 870-6279
+      </a>
+      <a href="#contact" class="btn-blush">Free Quote</a>
+    </div>
+
+    <button id="menu-toggle" class="lg:hidden flex flex-col gap-1.5 p-2" aria-label="Toggle menu" aria-expanded="false">
+      <span id="bar1" class="w-6 h-0.5 rounded transition-transform" style="background:#2D2926"></span>
+      <span id="bar2" class="w-6 h-0.5 rounded transition-opacity" style="background:#C9A87C"></span>
+      <span id="bar3" class="w-6 h-0.5 rounded transition-transform" style="background:#2D2926"></span>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="hidden lg:hidden mt-4 pb-4 border-t pt-4" style="border-color:rgba(45,41,38,0.12)">
+    <div class="flex flex-col gap-4 px-2">
+      <a href="#services"     class="nav-link" style="font-size:0.85rem">Services</a>
+      <a href="#work"         class="nav-link" style="font-size:0.85rem">Our Work</a>
+      <a href="#why-us"       class="nav-link" style="font-size:0.85rem">Why Us</a>
+      <a href="#process"      class="nav-link" style="font-size:0.85rem">Process</a>
+      <a href="#testimonials" class="nav-link" style="font-size:0.85rem">Reviews</a>
+      <a href="#contact" class="btn-blush w-fit mt-2">Free Quote</a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<section class="relative overflow-hidden grain" style="background:linear-gradient(175deg,#F5F0EC 0%,#EDE5D8 50%,#E6DDCE 100%);padding-top:100px">
+
+  <div class="glow" style="width:600px;height:600px;top:-100px;right:-100px;background:radial-gradient(circle,rgba(201,168,124,0.07) 0%,transparent 65%)"></div>
+
+  <div class="max-w-4xl mx-auto text-center px-6 py-16 lg:py-20 relative" style="z-index:2">
+
+    <div class="flex justify-center mb-6">
+      <div class="google-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        <span class="stars" style="font-size:0.7rem">★★★★★</span>
+        <span style="font-family:'Jost',sans-serif;font-size:0.7rem;font-weight:500;color:#2D2926">Google 5-Star Rated</span>
+      </div>
+    </div>
+
+    <p class="label-caps mb-5">South Florida's Premier Painting &amp; Property Services Specialists</p>
+
+    <h1 class="display-xl charcoal-text mb-6">
+      Quality Work.<br/>
+      <em class="teal-text" style="font-style:italic">Every Service.</em>
+    </h1>
+
+    <p class="body-copy mb-10 mx-auto" style="max-width:560px;font-size:1rem;text-align:center">
+      From painting and pressure washing to kitchen remodeling, plumbing, and full property maintenance — we do more than just paint. Over 15 years of exceptional results across Broward, Miami-Dade, and Palm Beach.
+    </p>
+
+    <div class="flex flex-wrap justify-center gap-4 mb-10">
+      <a href="#contact" class="btn-blush">
+        Get a Free Estimate
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#services" class="btn-outline">View All Services</a>
+    </div>
+
+    <div class="flex flex-wrap justify-center items-center gap-6">
+      <div class="flex items-center gap-2">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C9A87C" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span style="font-family:'Jost',sans-serif;font-size:0.72rem;font-weight:400;color:rgba(45,41,38,0.55)">Licensed &amp; Insured</span>
+      </div>
+      <span style="color:rgba(45,41,38,0.2)">|</span>
+      <div class="flex items-center gap-2">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C9A87C" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        <span style="font-family:'Jost',sans-serif;font-size:0.72rem;font-weight:400;color:rgba(45,41,38,0.55)">Satisfaction Guaranteed</span>
+      </div>
+      <span style="color:rgba(45,41,38,0.2)">|</span>
+      <div class="flex items-center gap-2">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C9A87C" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span style="font-family:'Jost',sans-serif;font-size:0.72rem;font-weight:400;color:rgba(45,41,38,0.55)">On-Time Completion</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative mx-auto" style="max-width:1200px;padding:0 1.5rem 0">
+    <div style="overflow:hidden;box-shadow:0 -4px 40px rgba(45,41,38,0.1),0 20px 60px rgba(45,41,38,0.12);position:relative">
+      <img src="images/main-house.jpg" alt="South Florida home exterior" class="w-full object-cover" style="height:420px;object-position:center 30%" />
+      <div style="position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to top,#2D2926,transparent)"></div>
+      <div style="position:absolute;top:20px;left:20px;background:#2D2926;padding:0.5rem 1rem;display:flex;align-items:center;gap:8px">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C9A87C" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        <span style="font-family:'Jost',sans-serif;font-size:0.65rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:#EDE5D8">Real Client Project · Broward County</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     STATS BAR
+═══════════════════════════════════════════ -->
+<div style="background:#2D2926;border-top:1px solid rgba(201,168,124,0.15);border-bottom:1px solid rgba(201,168,124,0.15)">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-10 grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-4">
+    <div class="text-center fade-up">
+      <div class="stat-num">15+</div>
+      <div class="label-caps mt-1" style="color:#A8B5A0">Years Experience</div>
+    </div>
+    <div class="text-center fade-up" style="transition-delay:0.1s">
+      <div class="stat-num">2,400+</div>
+      <div class="label-caps mt-1" style="color:#A8B5A0">Projects Completed</div>
+    </div>
+    <div class="text-center fade-up" style="transition-delay:0.2s">
+      <div class="stat-num">9</div>
+      <div class="label-caps mt-1" style="color:#A8B5A0">Service Categories</div>
+    </div>
+    <div class="text-center fade-up" style="transition-delay:0.3s">
+      <div class="stat-num">5 star</div>
+      <div class="label-caps mt-1" style="color:#A8B5A0">Google Rating</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     ABOUT STRIP
+═══════════════════════════════════════════ -->
+<section class="section-pad" style="background:#F5F0EC;border-bottom:0.5px solid rgba(45,41,38,0.1)">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-2 gap-14 items-center">
+
+      <div class="fade-up">
+        <p class="label-caps mb-3">About Us</p>
+        <h2 class="display-lg charcoal-text mb-5">We Do More Than <em class="teal-text" style="font-style:italic">Just Paint</em></h2>
+        <div style="width:32px;height:0.5px;background:#C9A87C;margin-bottom:1.5rem"></div>
+        <p class="body-copy mb-5">At Paint &amp; Property Services, we deliver quality, reliability, and exceptional results on every project. With over 15 years of experience serving residential and commercial clients across South Florida, we've built our reputation on one simple promise: we treat your home and property as if it were our own.</p>
+        <p class="body-copy mb-8">From a fresh coat of paint to a full kitchen remodel, a leaking pipe to a complete deck renovation — our experienced in-house crews handle it all with the same meticulous attention to detail and commitment to on-time completion.</p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#contact" class="btn-primary">
+            Request a Quote
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#services" class="btn-outline">All Services</a>
+        </div>
+      </div>
+
+      <div class="relative fade-up" style="transition-delay:0.15s">
+        <div style="overflow:hidden;box-shadow:0 16px 64px rgba(45,41,38,0.12)">
+          <img src="images/main-house.jpg" alt="Paint &amp; Property Services project" class="w-full object-cover" style="height:440px;object-position:center 40%" />
+          <div style="position:absolute;inset:0;background:rgba(45,41,38,0.12);mix-blend-mode:multiply"></div>
+        </div>
+        <div style="position:absolute;bottom:-20px;left:-20px;background:#2D2926;padding:1.2rem 1.6rem;box-shadow:0 8px 32px rgba(45,41,38,0.25)">
+          <div style="font-family:'Libre Baskerville',serif;font-size:1.8rem;font-weight:300;color:#C9A87C;line-height:1;letter-spacing:-0.02em">15+</div>
+          <div class="label-caps" style="color:#A8B5A0;margin-top:4px">Years in Business</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SERVICES
+═══════════════════════════════════════════ -->
+<section id="services" class="section-pad" style="background:#EDE5D8">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="max-w-2xl mb-14 fade-up">
+      <p class="label-caps mb-3">What We Do</p>
+      <h2 class="display-lg charcoal-text">Full-Service Property <em class="teal-text" style="font-style:italic">Improvement</em></h2>
+      <div style="width:32px;height:0.5px;background:#C9A87C;margin-top:1.2rem;margin-bottom:1.2rem"></div>
+      <p class="body-copy">One company, one call — we handle everything your property needs. From fresh paint to complete renovations, our certified crews deliver premium results on every job.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-px" style="background:rgba(45,41,38,0.08)">
+
+      <div class="service-card p-7 fade-up">
+        <div class="icon-box mb-5">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A87C" stroke-width="1.5"><path d="M2 20h20M6 20V10l6-7 6 7v10M10 20v-5h4v5"/></svg>
+        </div>
+        <h3 class="display-sm charcoal-text mb-2">Interior &amp; Exterior Painting</h3>
+        <p class="body-copy mb-5" style="font-size:0.88rem">Residential and commercial painting with meticulous prep, premium paints, and finishes built to withstand South Florida's climate. Interior rooms, full exteriors, trim, and accent walls.</p>
+        <a href="#contact" class="label-caps" style="color:#C9A87C;display:flex;align-items:center;gap:6px">Get a Quote <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <div class="service-card p-7 fade-up" style="transition-delay:0.07s">
+        <div class="icon-box mb-5">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A87C" stroke-width="1.5"><path d="M12 2v6M4.93 4.93l4.24 4.24M2 12h6M4.93 19.07l4.24-4.24M12 22v-6M19.07 19.07l-4.24-4.24M22 12h-6M19.07 4.93l-4.24 4.24"/></svg>
+        </div>
+        <h3 class="display-sm charcoal-text mb-2">Pressure Washing &amp; Cleaning</h3>
+        <p class="body-copy mb-5" style="font-size:0.88rem">Deep cleaning for driveways, walkways, pool decks, roofs, fences, and building facades. We restore surfaces to like-new condition before any painting or sealing begins.</p>
+        <a href="#contact" class="label-caps" style="color:#C9A87C;display:flex;align-items:center;gap:6px">Get a Quote <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <div class="service-card p-7 fade-up" style="transition-delay:0.14s">
+        <div class="icon-box mb-5">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A87C" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+        </div>
+        <h3 class="display-sm charcoal-text mb-2">Drywall &amp; Stucco Repair</h3>
+        <p class="body-copy mb-5" style="font-size:0.88rem">Hairline cracks, holes, water damage, and stucco imperfections professionally patched, textured, and finished for a seamless, invisible repair every time.</p>
+        <a href="#contact" class="label-caps" style="color:#C9A87C;display:flex;align-items:center;gap:6px">Get a Quote <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <div class="service-card p-7 fade-up" style="transition-delay:0.05s">
+        <div class="icon-box mb-5">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A87C" stroke-width="1.5"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/></svg>
+        </div>
+        <h3 class="display-sm charcoal-text mb-2">Baseboard Installation &amp; Carpentry</h3>
+        <p class="body-copy mb-5" style="font-size:0.88rem">Custom baseboard installation, crown molding, door and window trim, and finish carpentry that elevates the quality and value of any interior space.</p>
+        <a href="#contact" class="label-caps" style="color:#C9A87C;display:flex;align-items:center;gap:6px">Get a Quote <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <div class="service-card p-7 fade-up" style="transition-delay:0.12s">
+        <div class="icon-box mb-5">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A87C" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 9h20M8 3v6M16 3v6M2 15h20"/></svg>
+        </div>
+        <h3 class="display-sm charcoal-text mb-2">Kitchen Remodeling &amp; Cabinetry</h3>
+        <p class="body-copy mb-5" style="font-size:0.88rem">Full kitchen transformations including cabinet refinishing, new cabinetry installation, countertop prep, and complete remodels — at a fraction of full replacement cost.</p>
+        <a href="#contact" class="label-caps" style="color:#C9A87C;display:flex;align-items:center;gap:6px">Get a Quote <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <div class="service-card p-7 fade-up" style="transition-delay:0.19s">
+        <div class="icon-box mb-5">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A87C" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M2 9h20M2 13h20M8 5v14M16 5v14"/></svg>
+        </div>
+        <h3 class="display-sm charcoal-text mb-2">Vinyl Flooring Installation</h3>
+        <p class="body-copy mb-5" style="font-size:0.88rem">Luxury vinyl plank and tile installation for any room. Durable, water-resistant, and perfect for Florida homes. We handle prep, installation, and finishing trim.</p>
+        <a href="#contact" class="label-caps" style="color:#C9A87C;display:flex;align-items:center;gap:6px">Get a Quote <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <div class="service-card p-7 fade-up" style="transition-delay:0.08s">
+        <div class="icon-box mb-5">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A87C" stroke-width="1.5"><path d="M2 18h20M4 18V8M8 18V8M12 18V8M16 18V8M20 18V8M2 8h20M4 8V5l4-2h8l4 2v3"/></svg>
+        </div>
+        <h3 class="display-sm charcoal-text mb-2">Deck &amp; Dock Maintenance</h3>
+        <p class="body-copy mb-5" style="font-size:0.88rem">Cleaning, sanding, staining, sealing, and structural repairs for decks, docks, and outdoor wood structures. We protect your investment from the Florida elements.</p>
+        <a href="#contact" class="label-caps" style="color:#C9A87C;display:flex;align-items:center;gap:6px">Get a Quote <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <div class="service-card p-7 fade-up" style="transition-delay:0.15s">
+        <div class="icon-box mb-5">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A87C" stroke-width="1.5"><path d="M8 6h8a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4z"/><path d="M12 2v4M12 18v4M6 12H2M22 12h-4"/></svg>
+        </div>
+        <h3 class="display-sm charcoal-text mb-2">Plumbing Services</h3>
+        <p class="body-copy mb-5" style="font-size:0.88rem">Residential and light commercial plumbing — fixture installation, pipe repairs, leak detection, and bathroom remodel plumbing. Licensed, reliable, and minimally disruptive.</p>
+        <a href="#contact" class="label-caps" style="color:#C9A87C;display:flex;align-items:center;gap:6px">Get a Quote <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <div class="service-card p-7 fade-up" style="transition-delay:0.22s">
+        <div class="icon-box mb-5">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A87C" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h3 class="display-sm charcoal-text mb-2">General Maintenance &amp; Handyman</h3>
+        <p class="body-copy mb-5" style="font-size:0.88rem">No job too small. Door repairs, caulking, weatherproofing, fixture replacements, and general property upkeep handled quickly and professionally by our skilled team.</p>
+        <a href="#contact" class="label-caps" style="color:#C9A87C;display:flex;align-items:center;gap:6px">Get a Quote <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     OUR WORK
+═══════════════════════════════════════════ -->
+<section id="work" class="section-pad" style="background:#E6DDCE">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+      <div class="fade-up">
+        <p class="label-caps mb-3">Portfolio</p>
+        <h2 class="display-lg charcoal-text">Recent <em class="teal-text" style="font-style:italic">Projects</em></h2>
+        <div style="width:32px;height:0.5px;background:#C9A87C;margin-top:1rem"></div>
+      </div>
+      <p class="body-copy max-w-sm fade-up" style="transition-delay:0.1s">Every project is approached with the same commitment — your property deserves the best, regardless of size or scope.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <div class="project-card lg:row-span-2 fade-up">
+        <img src="images/after-house.jpg" alt="Exterior property project" class="w-full h-full object-cover" style="height:100%;min-height:400px;object-position:center 30%" />
+        <div class="overlay"></div>
+        <div class="absolute bottom-0 left-0 p-6" style="z-index:2">
+          <p class="label-caps mb-1" style="color:#C9A87C">Exterior · Broward</p>
+          <h3 class="display-sm" style="color:#EDE5D8">Luxury Home Repaint</h3>
+          <p style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:300;color:#A8B5A0;margin-top:4px">Full exterior + pressure wash · 5,200 sq ft</p>
+        </div>
+      </div>
+
+      <div class="project-card fade-up" style="transition-delay:0.1s">
+        <img src="images/slider-house.jpg" alt="Luxury home exterior" class="w-full object-cover" style="height:270px;object-position:center 40%" />
+        <div class="overlay"></div>
+        <div class="absolute bottom-0 left-0 p-5" style="z-index:2">
+          <p class="label-caps mb-1" style="color:#C9A87C">Exterior · Miami-Dade</p>
+          <h3 style="font-family:'Libre Baskerville',serif;font-size:1.1rem;font-weight:400;color:#EDE5D8">Luxury Exterior Repaint</h3>
+        </div>
+      </div>
+
+      <div class="project-card fade-up" style="transition-delay:0.2s">
+        <img src="images/main-house.jpg" alt="White home exterior" class="w-full object-cover" style="height:270px;object-position:center 30%" />
+        <div class="overlay"></div>
+        <div class="absolute bottom-0 left-0 p-5" style="z-index:2">
+          <p class="label-caps mb-1" style="color:#C9A87C">Exterior · Palm Beach</p>
+          <h3 style="font-family:'Libre Baskerville',serif;font-size:1.1rem;font-weight:400;color:#EDE5D8">Full Exterior Transformation</h3>
+        </div>
+      </div>
+
+      <div class="project-card fade-up" style="transition-delay:0.15s">
+        <img src="images/strip_1_mid1.jpg" alt="Home exterior project" class="w-full object-cover" style="height:270px;object-position:center 10%" />
+        <div class="overlay"></div>
+        <div class="absolute bottom-0 left-0 p-5" style="z-index:2">
+          <p class="label-caps mb-1" style="color:#C9A87C">Exterior · Broward</p>
+          <h3 style="font-family:'Libre Baskerville',serif;font-size:1.1rem;font-weight:400;color:#EDE5D8">Residential Repaint</h3>
+        </div>
+      </div>
+
+      <div class="project-card fade-up" style="transition-delay:0.25s">
+        <img src="images/before-house.jpg" alt="Before and after project" class="w-full object-cover" style="height:270px;object-position:center 30%" />
+        <div class="overlay"></div>
+        <div class="absolute bottom-0 left-0 p-5" style="z-index:2">
+          <p class="label-caps mb-1" style="color:#C9A87C">Before/After · Broward</p>
+          <h3 style="font-family:'Libre Baskerville',serif;font-size:1.1rem;font-weight:400;color:#EDE5D8">Complete Property Refresh</h3>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-12 fade-up">
+      <a href="#contact" class="btn-primary">Start Your Project Today</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     WHY US
+═══════════════════════════════════════════ -->
+<section id="why-us" class="section-pad" style="background:#F5F0EC">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-2 gap-16 items-stretch">
+
+      <!-- Team text panel — no photo -->
+      <div class="fade-up order-2 lg:order-1">
+        <div style="background:#2D2926;padding:2.5rem 2.5rem 2.5rem;height:100%;display:flex;flex-direction:column;justify-content:center;gap:1.6rem;min-height:480px">
+
+          <div>
+            <div style="width:24px;height:0.5px;background:#C9A87C;margin-bottom:14px"></div>
+            <p style="font-family:'Jost',sans-serif;font-size:0.65rem;font-weight:500;letter-spacing:0.28em;text-transform:uppercase;color:#C9A87C;margin-bottom:8px">Our People</p>
+            <h3 style="font-family:'Libre Baskerville',serif;font-size:clamp(1.6rem,2.6vw,2.2rem);font-weight:300;color:#EDE5D8;line-height:1.2">Skilled Professionals, <em style="font-style:italic;color:#A8B5A0">Every One</em></h3>
+          </div>
+
+          <p style="font-family:'Jost',sans-serif;font-weight:300;font-size:0.9rem;line-height:1.85;color:rgba(237,229,216,0.52);text-align:justify">
+            Our team is the foundation of everything we deliver. Carefully selected for their craft, character, and dedication to excellence, every crew member brings years of hands-on experience across painting, remodeling, plumbing, and full property maintenance throughout South Florida.
+          </p>
+
+          <p style="font-family:'Jost',sans-serif;font-weight:300;font-size:0.9rem;line-height:1.85;color:rgba(237,229,216,0.52);text-align:justify">
+            We believe that great results come from people who take genuine pride in their work. That is why we never subcontract — the same professionals who walk through your door for the estimate complete the job, ensuring full consistency, clear accountability, and a result you will be proud of.
+          </p>
+
+          <div style="display:flex;flex-direction:column;gap:0.9rem;margin-top:0.25rem">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:5px;height:5px;border-radius:50%;background:#C9A87C;flex-shrink:0"></div>
+              <span style="font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:300;color:rgba(237,229,216,0.65)">Licensed, insured &amp; background-checked</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:5px;height:5px;border-radius:50%;background:#C9A87C;flex-shrink:0"></div>
+              <span style="font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:300;color:rgba(237,229,216,0.65)">15+ years average field experience per crew</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:5px;height:5px;border-radius:50%;background:#C9A87C;flex-shrink:0"></div>
+              <span style="font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:300;color:rgba(237,229,216,0.65)">English &amp; Spanish speaking teams available</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:5px;height:5px;border-radius:50%;background:#C9A87C;flex-shrink:0"></div>
+              <span style="font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:300;color:rgba(237,229,216,0.65)">No subcontracting — ever</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="fade-up order-1 lg:order-2" style="transition-delay:0.15s">
+        <p class="label-caps mb-3">Why Choose Us</p>
+        <h2 class="display-lg charcoal-text mb-5">The Standard Others <em class="teal-text" style="font-style:italic">Aspire To</em></h2>
+        <div style="width:32px;height:0.5px;background:#C9A87C;margin-bottom:1.5rem"></div>
+        <p class="body-copy mb-10">For over 15 years, we've built our reputation on punctuality, quality, and treating every property as our own. When you hire Paint &amp; Property Services, you get a team that shows up, communicates clearly, and delivers results that last.</p>
+
+        <div class="flex flex-col gap-5">
+          <div class="flex gap-4 items-start">
+            <div class="icon-box"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C9A87C" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div>
+              <h4 style="font-family:'Libre Baskerville',serif;font-size:1.05rem;font-weight:400;color:#2D2926;margin-bottom:3px">Licensed, Insured &amp; BBB Accredited</h4>
+              <p style="font-family:'Jost',sans-serif;font-size:0.85rem;font-weight:300;line-height:1.7;color:rgba(45,41,38,0.6);text-align:justify">Full liability and workers' comp coverage. Every crew member is background-checked and professionally trained.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <div class="icon-box"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C9A87C" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0112 0v2"/></svg></div>
+            <div>
+              <h4 style="font-family:'Libre Baskerville',serif;font-size:1.05rem;font-weight:400;color:#2D2926;margin-bottom:3px">Expert In-House Crews — No Subcontracting</h4>
+              <p style="font-family:'Jost',sans-serif;font-size:0.85rem;font-weight:300;line-height:1.7;color:rgba(45,41,38,0.6);text-align:justify">The same team that quotes your job completes it. No handoffs, no strangers — just consistent quality from start to finish.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <div class="icon-box"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C9A87C" stroke-width="1.6"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div>
+              <h4 style="font-family:'Libre Baskerville',serif;font-size:1.05rem;font-weight:400;color:#2D2926;margin-bottom:3px">Written Satisfaction Guarantee</h4>
+              <p style="font-family:'Jost',sans-serif;font-size:0.85rem;font-weight:300;line-height:1.7;color:rgba(45,41,38,0.6);text-align:justify">We stand behind every job. If you're not happy, we return and make it right — no extra charges, no excuses.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <div class="icon-box"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C9A87C" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div>
+              <h4 style="font-family:'Libre Baskerville',serif;font-size:1.05rem;font-weight:400;color:#2D2926;margin-bottom:3px">Broward · Miami-Dade · Palm Beach</h4>
+              <p style="font-family:'Jost',sans-serif;font-size:0.85rem;font-weight:300;line-height:1.7;color:rgba(45,41,38,0.6);text-align:justify">Locally rooted for 15+ years. We understand South Florida's climate, HOA requirements, and building standards better than anyone.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     PROCESS
+═══════════════════════════════════════════ -->
+<section id="process" class="section-pad relative overflow-hidden grain" style="background:linear-gradient(150deg,#221F1C 0%,#2D2926 60%,#38332F 100%)">
+  <div class="glow" style="width:500px;height:500px;bottom:-150px;left:-100px;background:radial-gradient(circle,rgba(201,168,124,0.05) 0%,transparent 70%)"></div>
+  <div class="max-w-7xl mx-auto relative" style="z-index:1">
+
+    <div class="text-center mb-16 fade-up">
+      <p class="label-caps mb-3">How It Works</p>
+      <h2 class="display-lg" style="color:#EDE5D8">Our Simple <em style="font-style:italic;color:#A8B5A0">4-Step Process</em></h2>
+      <p style="font-family:'Jost',sans-serif;font-size:0.88rem;font-weight:300;color:#A8B5A0;margin-top:1rem;max-width:500px;margin-left:auto;margin-right:auto;text-align:center">The same streamlined process for every service — from a single repair to a full property transformation.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+      <div class="fade-up">
+        <div class="step-num">01</div>
+        <div style="height:0.5px;background:rgba(201,168,124,0.35);margin:-10px 0 20px;width:36px"></div>
+        <h3 class="display-sm mb-3" style="color:#EDE5D8">Consultation &amp; Assessment</h3>
+        <p style="font-family:'Jost',sans-serif;font-size:0.86rem;font-weight:300;line-height:1.8;color:#A8B5A0;text-align:justify">We visit your property, listen to your goals, assess every area, and answer all your questions — completely free of charge and with no obligation.</p>
+      </div>
+
+      <div class="fade-up" style="transition-delay:0.1s">
+        <div class="step-num">02</div>
+        <div style="height:0.5px;background:rgba(201,168,124,0.35);margin:-10px 0 20px;width:36px"></div>
+        <h3 class="display-sm mb-3" style="color:#EDE5D8">Planning &amp; Proposal</h3>
+        <p style="font-family:'Jost',sans-serif;font-size:0.86rem;font-weight:300;line-height:1.8;color:#A8B5A0;text-align:justify">We deliver a detailed written proposal covering scope, materials, timeline, and pricing. No hidden fees, no surprises — just full transparency before work begins.</p>
+      </div>
+
+      <div class="fade-up" style="transition-delay:0.2s">
+        <div class="step-num">03</div>
+        <div style="height:0.5px;background:rgba(201,168,124,0.35);margin:-10px 0 20px;width:36px"></div>
+        <h3 class="display-sm mb-3" style="color:#EDE5D8">Execution of Services</h3>
+        <p style="font-family:'Jost',sans-serif;font-size:0.86rem;font-weight:300;line-height:1.8;color:#A8B5A0;text-align:justify">Our skilled crew arrives on time, protects all surfaces, and completes every task to the highest standard — minimizing disruption to your home or business.</p>
+      </div>
+
+      <div class="fade-up" style="transition-delay:0.3s">
+        <div class="step-num">04</div>
+        <div style="height:0.5px;background:rgba(201,168,124,0.35);margin:-10px 0 20px;width:36px"></div>
+        <h3 class="display-sm mb-3" style="color:#EDE5D8">Final Walkthrough &amp; Completion</h3>
+        <p style="font-family:'Jost',sans-serif;font-size:0.86rem;font-weight:300;line-height:1.8;color:#A8B5A0;text-align:justify">We walk you through every detail of the finished work. Any touch-up or concern is addressed on the spot before we consider the job complete and collect payment.</p>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-14 fade-up">
+      <a href="#contact" class="btn-blush">
+        Start with a Free Consultation
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════════════ -->
+<section id="testimonials" class="section-pad" style="background:#EDE5D8">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-14 fade-up">
+      <p class="label-caps mb-3">Client Reviews</p>
+      <h2 class="display-lg charcoal-text">What Our Clients <em class="teal-text" style="font-style:italic">Say</em></h2>
+      <div class="flex items-center justify-center gap-3 mt-6">
+        <div class="google-badge">
+          <svg width="17" height="17" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          <span class="stars">★★★★★</span>
+          <span style="font-family:'Jost',sans-serif;font-size:0.76rem;font-weight:500;color:#2D2926">5.0 Google Rating</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <div class="testimonial-card p-7 fade-up">
+        <div class="stars mb-4" style="font-size:0.85rem">★★★★★</div>
+        <p style="font-family:'Libre Baskerville',serif;font-size:1rem;font-weight:300;line-height:1.8;color:#2D2926;margin-bottom:1.4rem;font-style:italic;text-align:justify">"The crew showed up on time every day, protected all our furniture perfectly, and the paint job looks absolutely incredible. I finally have the home I always imagined. Will be calling them again for our deck next spring."</p>
+        <div class="flex items-center gap-3">
+          <div style="width:38px;height:38px;background:#EDE5D8;display:flex;align-items:center;justify-content:center;font-family:'Libre Baskerville',serif;font-size:1rem;font-weight:400;color:#2D2926">M</div>
+          <div>
+            <div style="font-family:'Jost',sans-serif;font-size:0.85rem;font-weight:500;color:#2D2926">Maria L.</div>
+            <div class="label-caps" style="font-size:0.6rem;color:#A8B5A0">Fort Lauderdale, FL</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card p-7 fade-up" style="transition-delay:0.1s">
+        <div class="stars mb-4" style="font-size:0.85rem">★★★★★</div>
+        <p style="font-family:'Libre Baskerville',serif;font-size:1rem;font-weight:300;line-height:1.8;color:#2D2926;margin-bottom:1.4rem;font-style:italic;text-align:justify">"We hired them for cabinet refinishing and drywall repairs throughout our home. The results were stunning — you'd never know the walls were damaged. Professional, clean, and completely on schedule."</p>
+        <div class="flex items-center gap-3">
+          <div style="width:38px;height:38px;background:#EDE5D8;display:flex;align-items:center;justify-content:center;font-family:'Libre Baskerville',serif;font-size:1rem;font-weight:400;color:#2D2926">D</div>
+          <div>
+            <div style="font-family:'Jost',sans-serif;font-size:0.85rem;font-weight:500;color:#2D2926">David R.</div>
+            <div class="label-caps" style="font-size:0.6rem;color:#A8B5A0">Boca Raton, FL</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card p-7 fade-up" style="transition-delay:0.2s">
+        <div class="stars mb-4" style="font-size:0.85rem">★★★★★</div>
+        <p style="font-family:'Libre Baskerville',serif;font-size:1rem;font-weight:300;line-height:1.8;color:#2D2926;margin-bottom:1.4rem;font-style:italic;text-align:justify">"The kitchen remodel they did for us was beyond expectations. New cabinets, fresh paint, new flooring — all done by the same team. One call and they handled everything. This is the contractor every homeowner needs."</p>
+        <div class="flex items-center gap-3">
+          <div style="width:38px;height:38px;background:#EDE5D8;display:flex;align-items:center;justify-content:center;font-family:'Libre Baskerville',serif;font-size:1rem;font-weight:400;color:#2D2926">S</div>
+          <div>
+            <div style="font-family:'Jost',sans-serif;font-size:0.85rem;font-weight:500;color:#2D2926">Sandra K.</div>
+            <div class="label-caps" style="font-size:0.6rem;color:#A8B5A0">Coral Springs, FL</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card p-7 fade-up" style="transition-delay:0.08s">
+        <div class="stars mb-4" style="font-size:0.85rem">★★★★★</div>
+        <p style="font-family:'Libre Baskerville',serif;font-size:1rem;font-weight:300;line-height:1.8;color:#2D2926;margin-bottom:1.4rem;font-style:italic;text-align:justify">"Fast, reliable, and honest. They fixed our plumbing issue, patched the drywall, and repainted the whole bathroom — all in two days. The pricing was fair and there were absolutely zero surprises."</p>
+        <div class="flex items-center gap-3">
+          <div style="width:38px;height:38px;background:#EDE5D8;display:flex;align-items:center;justify-content:center;font-family:'Libre Baskerville',serif;font-size:1rem;font-weight:400;color:#2D2926">T</div>
+          <div>
+            <div style="font-family:'Jost',sans-serif;font-size:0.85rem;font-weight:500;color:#2D2926">Tom B.</div>
+            <div class="label-caps" style="font-size:0.6rem;color:#A8B5A0">Pembroke Pines, FL</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card p-7 fade-up" style="transition-delay:0.16s">
+        <div class="stars mb-4" style="font-size:0.85rem">★★★★★</div>
+        <p style="font-family:'Libre Baskerville',serif;font-size:1rem;font-weight:300;line-height:1.8;color:#2D2926;margin-bottom:1.4rem;font-style:italic;text-align:justify">"Used them for a full exterior repaint after hurricane damage. The pressure washing, stucco repair, and final coat were all done to an incredibly high standard. Our home looks better than when it was built."</p>
+        <div class="flex items-center gap-3">
+          <div style="width:38px;height:38px;background:#EDE5D8;display:flex;align-items:center;justify-content:center;font-family:'Libre Baskerville',serif;font-size:1rem;font-weight:400;color:#2D2926">J</div>
+          <div>
+            <div style="font-family:'Jost',sans-serif;font-size:0.85rem;font-weight:500;color:#2D2926">James W.</div>
+            <div class="label-caps" style="font-size:0.6rem;color:#A8B5A0">Miami, FL</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card p-7 fade-up" style="transition-delay:0.24s">
+        <div class="stars mb-4" style="font-size:0.85rem">★★★★★</div>
+        <p style="font-family:'Libre Baskerville',serif;font-size:1rem;font-weight:300;line-height:1.8;color:#2D2926;margin-bottom:1.4rem;font-style:italic;text-align:justify">"Our HOA hired them to repaint the entire community — 80+ units plus common areas, plus vinyl flooring in the clubhouse. They coordinated everything flawlessly and every single resident was happy with the result."</p>
+        <div class="flex items-center gap-3">
+          <div style="width:38px;height:38px;background:#EDE5D8;display:flex;align-items:center;justify-content:center;font-family:'Libre Baskerville',serif;font-size:1rem;font-weight:400;color:#2D2926">P</div>
+          <div>
+            <div style="font-family:'Jost',sans-serif;font-size:0.85rem;font-weight:500;color:#2D2926">Patricia M.</div>
+            <div class="label-caps" style="font-size:0.6rem;color:#A8B5A0">West Palm Beach, FL</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     CONTACT
+═══════════════════════════════════════════ -->
+<section id="contact" class="section-pad relative overflow-hidden grain" style="background:linear-gradient(150deg,#2D2926 0%,#221F1C 100%)">
+  <div class="glow" style="width:600px;height:600px;top:-100px;right:-150px;background:radial-gradient(circle,rgba(201,168,124,0.07) 0%,transparent 70%)"></div>
+  <div class="max-w-7xl mx-auto relative" style="z-index:2">
+
+    <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+      <div class="fade-up">
+        <p class="label-caps mb-3">Get in Touch</p>
+        <h2 class="display-lg mb-4" style="color:#EDE5D8">Request Your <br/><em style="font-style:italic;color:#A8B5A0">Free Estimate</em></h2>
+        <div style="width:32px;height:0.5px;background:#C9A87C;margin-bottom:1.5rem"></div>
+        <p style="font-family:'Jost',sans-serif;font-size:0.95rem;font-weight:300;line-height:1.8;color:#A8B5A0;margin-bottom:2.5rem;text-align:justify">Tell us about your project and we'll get back to you within 24 hours with a no-obligation on-site estimate. No project too large or too small.</p>
+
+        <div class="flex flex-col gap-5">
+          <a href="tel:+19738706279" class="flex items-center gap-4">
+            <div style="width:42px;height:42px;background:rgba(201,168,124,0.08);border:0.5px solid rgba(201,168,124,0.2);display:flex;align-items:center;justify-content:center">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C9A87C" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="label-caps" style="color:#C9A87C;margin-bottom:2px">Phone</div>
+              <div style="font-family:'Jost',sans-serif;color:#EDE5D8;font-size:0.95rem;font-weight:400">(973) 870-6279</div>
+            </div>
+          </a>
+
+          <a href="mailto:management@paintandplus.net" class="flex items-center gap-4">
+            <div style="width:42px;height:42px;background:rgba(201,168,124,0.08);border:0.5px solid rgba(201,168,124,0.2);display:flex;align-items:center;justify-content:center">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C9A87C" stroke-width="1.6"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="label-caps" style="color:#C9A87C;margin-bottom:2px">Email</div>
+              <div style="font-family:'Jost',sans-serif;color:#EDE5D8;font-size:0.92rem;font-weight:400">management@paintandplus.net</div>
+            </div>
+          </a>
+
+          <div class="flex items-center gap-4">
+            <div style="width:42px;height:42px;background:rgba(201,168,124,0.08);border:0.5px solid rgba(201,168,124,0.2);display:flex;align-items:center;justify-content:center">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C9A87C" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="label-caps" style="color:#C9A87C;margin-bottom:2px">Service Area</div>
+              <div style="font-family:'Jost',sans-serif;color:#EDE5D8;font-size:0.92rem">Broward · Miami-Dade · Palm Beach</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div style="width:42px;height:42px;background:rgba(201,168,124,0.08);border:0.5px solid rgba(201,168,124,0.2);display:flex;align-items:center;justify-content:center">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C9A87C" stroke-width="1.6"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            </div>
+            <div>
+              <div class="label-caps" style="color:#C9A87C;margin-bottom:2px">Free Estimates</div>
+              <div style="font-family:'Jost',sans-serif;color:#EDE5D8;font-size:0.92rem">On-site · No Obligation · 24hr Response</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up" style="transition-delay:0.15s">
+        <div style="background:rgba(237,229,216,0.03);border:0.5px solid rgba(201,168,124,0.18);padding:2.5rem;box-shadow:0 16px 64px rgba(0,0,0,0.25)">
+          <form onsubmit="handleSubmit(event)" novalidate>
+            <div class="grid sm:grid-cols-2 gap-4 mb-5">
+              <div>
+                <label class="form-label" for="fname">First Name</label>
+                <input class="form-input" type="text" id="fname" placeholder="John" required />
+              </div>
+              <div>
+                <label class="form-label" for="lname">Last Name</label>
+                <input class="form-input" type="text" id="lname" placeholder="Smith" required />
+              </div>
+            </div>
+            <div class="mb-5">
+              <label class="form-label" for="email">Email Address</label>
+              <input class="form-input" type="email" id="email" placeholder="john@example.com" required />
+            </div>
+            <div class="mb-5">
+              <label class="form-label" for="phone">Phone Number</label>
+              <input class="form-input" type="tel" id="phone" placeholder="(555) 000-0000" />
+            </div>
+            <div class="mb-5">
+              <label class="form-label" for="service">Service Needed</label>
+              <select class="form-input" id="service" style="cursor:pointer">
+                <option value="" disabled selected>Select a service…</option>
+                <option>Interior &amp; Exterior Painting</option>
+                <option>Pressure Washing &amp; Cleaning</option>
+                <option>Drywall &amp; Stucco Repair</option>
+                <option>Baseboard Installation &amp; Carpentry</option>
+                <option>Kitchen Remodeling &amp; Cabinetry</option>
+                <option>Vinyl Flooring Installation</option>
+                <option>Deck &amp; Dock Maintenance</option>
+                <option>Plumbing Services</option>
+                <option>General Maintenance &amp; Handyman</option>
+                <option>Multiple Services / Not Sure</option>
+              </select>
+            </div>
+            <div class="mb-6">
+              <label class="form-label" for="message">Project Details</label>
+              <textarea class="form-input" id="message" rows="4" placeholder="Describe your project, square footage, timeline…" style="resize:vertical"></textarea>
+            </div>
+            <button type="submit" class="btn-blush w-full justify-center">
+              Send My Request
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </form>
+          <div id="form-success" style="display:none;text-align:center;padding:2rem 0">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#C9A87C" stroke-width="1.5" style="margin:0 auto 1rem"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            <h3 style="font-family:'Libre Baskerville',serif;font-size:1.4rem;font-weight:300;color:#EDE5D8;margin-bottom:0.5rem">Request Received!</h3>
+            <p style="font-family:'Jost',sans-serif;font-weight:300;color:#A8B5A0;font-size:0.88rem">We'll be in touch within 24 hours to schedule your free estimate.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer style="background:#221F1C;border-top:0.5px solid rgba(201,168,124,0.12)">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-16">
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-3 mb-5">
+          <!-- Diamond P mark — reversed variant (on dark) -->
+          <svg width="44" height="44" viewBox="0 0 60 60" fill="none">
+            <path d="M30 3 L57 30 L30 57 L3 30 Z" fill="#C9A87C"/>
+            <text x="30" y="34" text-anchor="middle" font-family="'Libre Baskerville', Georgia, serif" font-size="22" font-weight="400" fill="#2D2926">P</text>
+          </svg>
+          <div style="border-left:0.5px solid rgba(237,229,216,0.12);padding-left:14px">
+            <div style="font-family:'Libre Baskerville',Georgia,serif;font-size:14px;font-weight:400;letter-spacing:0.12em;color:#EDE5D8;line-height:1.25">PAINT &amp; <em style="font-style:italic;color:#C9A87C">PROPERTY</em></div>
+            <div style="font-family:'Jost',sans-serif;font-size:6.5px;letter-spacing:0.46em;text-transform:uppercase;color:rgba(237,229,216,0.28);margin-top:4px">S E R V I C E S</div>
+          </div>
+        </div>
+        <p style="font-family:'Jost',sans-serif;font-size:0.85rem;font-weight:300;line-height:1.8;color:rgba(168,181,160,0.65);max-width:320px;margin-bottom:1.5rem;text-align:justify">South Florida's trusted full-service painting and property improvement contractor. Licensed, insured, and Google 5-star rated since 2009.</p>
+        <div class="flex gap-3">
+          <a href="https://facebook.com/paintandplusjrcorp" target="_blank" aria-label="Facebook" style="width:34px;height:34px;background:rgba(201,168,124,0.07);border:0.5px solid rgba(201,168,124,0.18);display:flex;align-items:center;justify-content:center;transition:background 0.2s" onmouseover="this.style.background='rgba(201,168,124,0.18)'" onmouseout="this.style.background='rgba(201,168,124,0.07)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#C9A87C"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="https://instagram.com/paintandplus_jrcorp" target="_blank" aria-label="Instagram" style="width:34px;height:34px;background:rgba(201,168,124,0.07);border:0.5px solid rgba(201,168,124,0.18);display:flex;align-items:center;justify-content:center;transition:background 0.2s" onmouseover="this.style.background='rgba(201,168,124,0.18)'" onmouseout="this.style.background='rgba(201,168,124,0.07)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A87C" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4 style="font-family:'Jost',sans-serif;font-size:0.65rem;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;color:#C9A87C;margin-bottom:1.2rem">Services</h4>
+        <ul style="display:flex;flex-direction:column;gap:0.55rem">
+          <li><a href="#services" style="font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:300;color:rgba(168,181,160,0.6);transition:color 0.2s" onmouseover="this.style.color='#A8B5A0'" onmouseout="this.style.color='rgba(168,181,160,0.6)'">Interior &amp; Exterior Painting</a></li>
+          <li><a href="#services" style="font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:300;color:rgba(168,181,160,0.6);transition:color 0.2s" onmouseover="this.style.color='#A8B5A0'" onmouseout="this.style.color='rgba(168,181,160,0.6)'">Kitchen Remodeling</a></li>
+          <li><a href="#services" style="font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:300;color:rgba(168,181,160,0.6);transition:color 0.2s" onmouseover="this.style.color='#A8B5A0'" onmouseout="this.style.color='rgba(168,181,160,0.6)'">Plumbing Services</a></li>
+          <li><a href="#services" style="font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:300;color:rgba(168,181,160,0.6);transition:color 0.2s" onmouseover="this.style.color='#A8B5A0'" onmouseout="this.style.color='rgba(168,181,160,0.6)'">Vinyl Flooring</a></li>
+          <li><a href="#services" style="font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:300;color:rgba(168,181,160,0.6);transition:color 0.2s" onmouseover="this.style.color='#A8B5A0'" onmouseout="this.style.color='rgba(168,181,160,0.6)'">Pressure Washing</a></li>
+          <li><a href="#services" style="font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:300;color:rgba(168,181,160,0.6);transition:color 0.2s" onmouseover="this.style.color='#A8B5A0'" onmouseout="this.style.color='rgba(168,181,160,0.6)'">Handyman Services</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 style="font-family:'Jost',sans-serif;font-size:0.65rem;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;color:#C9A87C;margin-bottom:1.2rem">Contact</h4>
+        <ul style="display:flex;flex-direction:column;gap:0.7rem">
+          <li><a href="tel:+19738706279" style="font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:300;color:rgba(168,181,160,0.6);transition:color 0.2s" onmouseover="this.style.color='#A8B5A0'" onmouseout="this.style.color='rgba(168,181,160,0.6)'">(973) 870-6279</a></li>
+          <li><a href="mailto:management@paintandplus.net" style="font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:300;color:rgba(168,181,160,0.6);transition:color 0.2s" onmouseover="this.style.color='#A8B5A0'" onmouseout="this.style.color='rgba(168,181,160,0.6)'">management@paintandplus.net</a></li>
+          <li style="font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:300;color:rgba(168,181,160,0.6)">Broward County, FL<br/>Miami-Dade County, FL<br/>Palm Beach County, FL</li>
+        </ul>
+        <a href="#contact" class="btn-blush mt-5 inline-flex" style="font-size:0.68rem;padding:0.65rem 1.2rem">Free Estimate</a>
+      </div>
+
+    </div>
+
+    <div class="light-rule mt-12 mb-6"></div>
+
+    <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p style="font-family:'Jost',sans-serif;font-size:0.72rem;font-weight:300;color:rgba(168,181,160,0.35);letter-spacing:0.04em">© 2024 Paint &amp; Property Services LLC. All rights reserved.</p>
+      <p style="font-family:'Jost',sans-serif;font-size:0.62rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(168,181,160,0.3)">Licensed · Insured · South Florida</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════════════ -->
+<script>
+  /* ─ Nav scroll ─ */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40), { passive: true });
+
+  /* ─ Mobile menu ─ */
+  const toggle = document.getElementById('menu-toggle');
+  const menu   = document.getElementById('mobile-menu');
+  const bar1   = document.getElementById('bar1');
+  const bar2   = document.getElementById('bar2');
+  const bar3   = document.getElementById('bar3');
+  let open = false;
+  toggle.addEventListener('click', () => {
+    open = !open;
+    toggle.setAttribute('aria-expanded', open);
+    if (open) {
+      menu.classList.remove('hidden');
+      bar1.style.transform = 'translateY(8px) rotate(45deg)';
+      bar3.style.transform = 'translateY(-8px) rotate(-45deg)';
+      bar2.style.opacity = '0';
+    } else {
+      menu.classList.add('hidden');
+      bar1.style.transform = ''; bar3.style.transform = ''; bar2.style.opacity = '1';
+    }
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    open = false; menu.classList.add('hidden');
+    bar1.style.transform = ''; bar3.style.transform = ''; bar2.style.opacity = '1';
+  }));
+
+  /* ─ Fade-in ─ */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.05 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  setTimeout(() => {
+    const s = document.createElement('style');
+    s.textContent = '.fade-up{opacity:1!important;transform:translateY(0)!important;transition:none!important;transition-delay:0s!important}';
+    document.head.appendChild(s);
+  }, 500);
+
+  /* ─ Form ─ */
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.textContent = 'Sending…'; btn.disabled = true;
+    setTimeout(() => {
+      e.target.style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    }, 900);
+  }
+</script>
+
+</body>
+</html>

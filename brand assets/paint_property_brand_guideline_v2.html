@@ -1,0 +1,434 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --off-white:#E8E3DC;
+  --charcoal:#252B28;
+  --blush:#C9A99C;
+  --teal-dark:#3A5658;
+  --teal-light:#8AADB0;
+  --white:#FAFAF8;
+}
+body{font-family:'Jost',sans-serif;background:var(--off-white);color:var(--charcoal);font-weight:300;}
+.page{max-width:900px;margin:0 auto;padding:3rem 2rem 5rem;}
+
+/* BRAND NAME — always charcoal, always same, never split */
+.brand-name-lockup{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300;
+  letter-spacing:0.1em;
+  color:var(--charcoal);
+}
+
+.section{margin-bottom:3.5rem;}
+.section-label{
+  font-size:10px;letter-spacing:0.3em;text-transform:uppercase;
+  color:rgba(37,43,40,0.4);margin-bottom:1.5rem;padding-bottom:0.75rem;
+  border-bottom:0.5px solid rgba(37,43,40,0.12);
+}
+
+/* HEADER */
+.brand-header{
+  border-bottom:1px solid rgba(37,43,40,0.15);
+  padding-bottom:2.5rem;margin-bottom:3rem;
+  display:flex;justify-content:space-between;align-items:flex-end;
+}
+.brand-name-lockup.large{font-size:42px;line-height:1;}
+.brand-tagline{font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:rgba(37,43,40,0.45);margin-top:8px;}
+.doc-label{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(37,43,40,0.35);text-align:right;line-height:1.7;}
+
+/* COLOR PALETTE */
+.color-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;border:1px solid rgba(37,43,40,0.12);}
+.swatch{aspect-ratio:1;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;}
+.swatch-name{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;line-height:1.4;}
+.swatch-hex{font-size:12px;font-family:'Courier New',monospace;opacity:0.7;margin-top:3px;}
+.swatch-use{font-size:9px;opacity:0.5;margin-top:4px;line-height:1.4;}
+
+/* LOGO SECTION */
+.logo-rule-box{
+  background:var(--white);border:0.5px solid rgba(37,43,40,0.1);
+  padding:1.75rem 2rem;margin-bottom:1px;
+}
+.logo-rule-label{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(37,43,40,0.35);margin-bottom:1rem;}
+
+.logo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid rgba(37,43,40,0.12);}
+.logo-cell{padding:2.5rem 1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;}
+
+.lv-light{background:var(--off-white);}
+.lv-dark{background:var(--charcoal);}
+.lv-teal{background:var(--teal-dark);}
+
+.logo-cell .brand-name-lockup{font-size:15px;letter-spacing:0.18em;}
+.logo-cell .brand-name-lockup.on-dark{color:var(--off-white);}
+.logo-cell .brand-name-lockup.on-teal{color:#D4E8E9;}
+
+.logo-cell-label{font-size:8px;letter-spacing:0.2em;text-transform:uppercase;}
+
+/* RULE CALLOUT */
+.rule-callout{
+  background:var(--charcoal);color:var(--off-white);
+  padding:1.25rem 1.75rem;
+  display:flex;align-items:center;gap:1rem;
+  margin-bottom:1.5rem;
+}
+.rule-callout-icon{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--blush);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  font-size:14px;color:#fff;font-weight:500;
+}
+.rule-callout-text{font-size:12px;line-height:1.6;color:rgba(232,227,220,0.75);}
+.rule-callout-text strong{color:var(--off-white);font-weight:500;}
+
+/* PAIRINGS */
+.pairing-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:1px;border:1px solid rgba(37,43,40,0.12);margin-bottom:1px;}
+.pairing-grid-2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;border:1px solid rgba(37,43,40,0.12);}
+.pair-cell{padding:1.25rem 1.5rem;}
+.pair-label{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;opacity:0.4;margin-bottom:6px;}
+.pair-heading{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;}
+.pair-sub{font-size:11px;margin-top:3px;opacity:0.5;}
+
+/* TYPOGRAPHY */
+.type-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;}
+.type-block{padding:1.5rem;background:var(--white);border:0.5px solid rgba(37,43,40,0.1);}
+.type-meta{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(37,43,40,0.35);margin-bottom:12px;}
+.type-display{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;line-height:1.1;margin-bottom:8px;}
+.type-display em{font-style:italic;color:var(--teal-dark);}
+.type-h2{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;margin-bottom:6px;}
+.type-body{font-size:13px;line-height:1.75;color:rgba(37,43,40,0.65);}
+.type-ui{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;margin-bottom:6px;}
+.type-spec{font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(37,43,40,0.3);margin-top:10px;}
+
+/* QUOTE */
+.quote-block{border-left:3px solid var(--blush);padding-left:1.5rem;margin:2rem 0;}
+.quote-text{font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;font-weight:300;line-height:1.5;}
+.quote-attr{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(37,43,40,0.35);margin-top:10px;}
+
+/* BUTTONS */
+.btn-p{font-size:10px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;padding:11px 24px;border:none;font-family:'Jost',sans-serif;cursor:pointer;}
+.btn-o{font-size:10px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;padding:10px 24px;background:transparent;font-family:'Jost',sans-serif;cursor:pointer;}
+
+/* CARDS */
+.comp-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem;}
+.comp-card{padding:1.5rem;background:var(--white);border:0.5px solid rgba(37,43,40,0.1);}
+.input-s{width:100%;border:none;border-bottom:1px solid rgba(37,43,40,0.2);padding:9px 0;font-family:'Jost',sans-serif;font-size:13px;font-weight:300;background:transparent;color:var(--charcoal);margin-bottom:14px;outline:none;}
+.input-l{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(37,43,40,0.4);display:block;margin-bottom:5px;}
+
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid rgba(37,43,40,0.12);}
+.svc-card{padding:1.5rem;background:var(--white);}
+.svc-num{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;color:var(--blush);opacity:0.35;line-height:1;margin-bottom:6px;}
+.svc-title{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:400;margin-bottom:6px;}
+.svc-desc{font-size:11px;line-height:1.7;color:rgba(37,43,40,0.55);}
+
+/* WEB PREVIEW */
+.nav-bar{background:var(--charcoal);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links li{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(232,227,220,0.5);}
+.nav-links li.act{color:var(--blush);}
+.nav-cta-btn{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;background:var(--blush);color:#fff;padding:8px 18px;font-family:'Jost',sans-serif;font-weight:500;}
+
+.hero{background:var(--charcoal);padding:3.5rem 2.5rem;position:relative;overflow:hidden;}
+.hero-circle{position:absolute;border-radius:50%;background:var(--blush);opacity:0.07;}
+.hero-eyebrow{font-size:9px;letter-spacing:0.32em;text-transform:uppercase;color:var(--blush);margin-bottom:1rem;}
+.hero-h{font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:300;line-height:1.05;color:var(--off-white);margin-bottom:1.25rem;position:relative;}
+.hero-h em{font-style:italic;color:var(--teal-light);}
+.hero-sub{font-size:13px;line-height:1.7;color:rgba(232,227,220,0.45);max-width:360px;margin-bottom:2rem;}
+.hero-btns{display:flex;gap:1rem;align-items:center;}
+.hero-link{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(232,227,220,0.4);}
+
+/* RULES */
+.rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid rgba(37,43,40,0.12);}
+.rule-block{padding:1.5rem;background:var(--white);}
+.rule-icon-circle{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;margin-bottom:10px;}
+.rule-title{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;font-weight:500;margin-bottom:7px;}
+.rule-text{font-size:11px;line-height:1.7;color:rgba(37,43,40,0.55);}
+
+/* STRIP */
+.color-strip{display:flex;height:56px;}
+.strip-seg{flex:1;}
+</style>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="brand-header">
+    <div>
+      <div class="brand-name-lockup large">Paint &amp; Property Services</div>
+      <div class="brand-tagline">Premium Surfaces · Refined Spaces</div>
+    </div>
+    <div class="doc-label">Brand Guidelines<br>v 2.0 — 2025</div>
+  </div>
+
+  <!-- 01 COLOR PALETTE -->
+  <div class="section">
+    <div class="section-label">01 — Color Palette</div>
+    <div class="color-grid">
+      <div class="swatch" style="background:#E8E3DC;color:var(--charcoal);">
+        <div class="swatch-name">Off White</div>
+        <div class="swatch-hex">#E8E3DC</div>
+        <div class="swatch-use">Backgrounds · Print</div>
+      </div>
+      <div class="swatch" style="background:#252B28;color:#E8E3DC;">
+        <div class="swatch-name">Charcoal</div>
+        <div class="swatch-hex">#252B28</div>
+        <div class="swatch-use">Type · Logos · Headers</div>
+      </div>
+      <div class="swatch" style="background:#C9A99C;color:#fff;">
+        <div class="swatch-name">Champagne Blush</div>
+        <div class="swatch-hex">#C9A99C</div>
+        <div class="swatch-use">CTAs · Accents · Links</div>
+      </div>
+      <div class="swatch" style="background:#3A5658;color:#D4E8E9;">
+        <div class="swatch-name">Deep Teal</div>
+        <div class="swatch-hex">#3A5658</div>
+        <div class="swatch-use">Brand Elements · Sections</div>
+      </div>
+      <div class="swatch" style="background:#8AADB0;color:var(--charcoal);">
+        <div class="swatch-name">Sage Teal</div>
+        <div class="swatch-hex">#8AADB0</div>
+        <div class="swatch-use">Supporting · Subtle BG</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 BRAND NAME RULE -->
+  <div class="section">
+    <div class="section-label">02 — Brand Name Usage</div>
+
+    <div class="rule-callout">
+      <div class="rule-icon-circle" style="background:var(--blush);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;flex-shrink:0;">!</div>
+      <div class="rule-callout-text"><strong>The brand name always appears in a single, unbroken color.</strong> Never split it with a second color, never highlight individual words or the ampersand. On light backgrounds it is Charcoal. On dark or teal surfaces it uses the surface's lightest tone. Champagne Blush is reserved for UI elements only — never for the logo itself.</div>
+    </div>
+
+    <div class="logo-grid">
+      <div class="logo-cell lv-light">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <rect x="1.5" y="1.5" width="37" height="37" stroke="#252B28" stroke-width="1"/>
+          <line x1="1.5" y1="20" x2="38.5" y2="20" stroke="#252B28" stroke-width="0.75"/>
+          <line x1="20" y1="1.5" x2="20" y2="38.5" stroke="#252B28" stroke-width="0.75"/>
+          <circle cx="20" cy="20" r="4" fill="#252B28"/>
+        </svg>
+        <div class="brand-name-lockup" style="font-size:13px;letter-spacing:0.16em;text-align:center;line-height:1.4;">Paint &amp; Property<br><span style="font-size:10px;letter-spacing:0.22em;opacity:0.5;">Services</span></div>
+        <div class="logo-cell-label" style="color:rgba(37,43,40,0.35);">On Light — Charcoal</div>
+      </div>
+      <div class="logo-cell lv-dark">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <rect x="1.5" y="1.5" width="37" height="37" stroke="#E8E3DC" stroke-width="1"/>
+          <line x1="1.5" y1="20" x2="38.5" y2="20" stroke="#E8E3DC" stroke-width="0.75"/>
+          <line x1="20" y1="1.5" x2="20" y2="38.5" stroke="#E8E3DC" stroke-width="0.75"/>
+          <circle cx="20" cy="20" r="4" fill="#E8E3DC"/>
+        </svg>
+        <div class="brand-name-lockup on-dark" style="font-size:13px;letter-spacing:0.16em;text-align:center;line-height:1.4;">Paint &amp; Property<br><span style="font-size:10px;letter-spacing:0.22em;opacity:0.5;">Services</span></div>
+        <div class="logo-cell-label" style="color:rgba(232,227,220,0.3);">On Dark — Off White</div>
+      </div>
+      <div class="logo-cell lv-teal">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <rect x="1.5" y="1.5" width="37" height="37" stroke="#D4E8E9" stroke-width="1"/>
+          <line x1="1.5" y1="20" x2="38.5" y2="20" stroke="#D4E8E9" stroke-width="0.75"/>
+          <line x1="20" y1="1.5" x2="20" y2="38.5" stroke="#D4E8E9" stroke-width="0.75"/>
+          <circle cx="20" cy="20" r="4" fill="#D4E8E9"/>
+        </svg>
+        <div class="brand-name-lockup on-teal" style="font-size:13px;letter-spacing:0.16em;text-align:center;line-height:1.4;">Paint &amp; Property<br><span style="font-size:10px;letter-spacing:0.22em;opacity:0.5;">Services</span></div>
+        <div class="logo-cell-label" style="color:rgba(212,232,233,0.35);">On Teal — Light Teal</div>
+      </div>
+    </div>
+
+    <!-- DO / DON'T for name -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:1px;border:1px solid rgba(37,43,40,0.12);">
+      <div style="padding:1.25rem 1.5rem;background:var(--white);">
+        <div style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal-dark);margin-bottom:10px;font-weight:500;">✓ Correct</div>
+        <div class="brand-name-lockup" style="font-size:20px;">Paint &amp; Property Services</div>
+        <div style="font-size:10px;color:rgba(37,43,40,0.4);margin-top:8px;">One colour, full name, consistent weight</div>
+      </div>
+      <div style="padding:1.25rem 1.5rem;background:var(--white);border-left:0.5px solid rgba(37,43,40,0.1);">
+        <div style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--blush);margin-bottom:10px;font-weight:500;">✕ Never</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;letter-spacing:0.1em;">Paint <span style="color:var(--blush);">&amp;</span> Property <span style="color:var(--teal-dark);">Services</span></div>
+        <div style="font-size:10px;color:rgba(37,43,40,0.4);margin-top:8px;">Do not split colour across the name</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 COLOR PAIRINGS -->
+  <div class="section">
+    <div class="section-label">03 — Color Pairings</div>
+    <div class="pairing-grid">
+      <div class="pair-cell" style="background:var(--charcoal);">
+        <div class="pair-label" style="color:rgba(232,227,220,0.4);">Primary Pairing</div>
+        <div class="pair-heading" style="color:var(--off-white);">Charcoal on Off-White</div>
+        <div class="pair-sub" style="color:rgba(232,227,220,0.45);">All body text and headlines</div>
+      </div>
+      <div class="pair-cell" style="background:var(--blush);">
+        <div class="pair-label" style="color:rgba(255,255,255,0.55);">Accent</div>
+        <div class="pair-heading" style="color:#fff;">Blush CTA</div>
+        <div class="pair-sub" style="color:rgba(255,255,255,0.6);">Buttons, links, tags</div>
+      </div>
+      <div class="pair-cell" style="background:var(--off-white);border:0.5px solid rgba(37,43,40,0.08);">
+        <div class="pair-label" style="color:rgba(37,43,40,0.35);">Base</div>
+        <div class="pair-heading" style="color:var(--charcoal);">Off-White Canvas</div>
+        <div class="pair-sub" style="color:rgba(37,43,40,0.4);">Backgrounds, surfaces</div>
+      </div>
+    </div>
+    <div class="pairing-grid-2">
+      <div class="pair-cell" style="background:var(--teal-dark);">
+        <div class="pair-label" style="color:rgba(212,232,233,0.4);">Secondary Dark</div>
+        <div class="pair-heading" style="color:#D4E8E9;">Deep Teal</div>
+        <div class="pair-sub" style="color:rgba(212,232,233,0.45);">Feature sections</div>
+      </div>
+      <div class="pair-cell" style="background:var(--teal-light);">
+        <div class="pair-label" style="color:rgba(37,43,40,0.4);">Secondary Light</div>
+        <div class="pair-heading" style="color:var(--charcoal);">Sage Teal</div>
+        <div class="pair-sub" style="color:rgba(37,43,40,0.45);">Subtle backgrounds</div>
+      </div>
+      <div class="pair-cell" style="background:var(--charcoal);">
+        <div class="pair-label" style="color:rgba(201,169,156,0.5);">Accent on Dark</div>
+        <div class="pair-heading" style="color:var(--blush);">Blush on Charcoal</div>
+        <div class="pair-sub" style="color:rgba(201,169,156,0.5);">Eyebrows, nav highlights</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 TYPOGRAPHY -->
+  <div class="section">
+    <div class="section-label">04 — Typography</div>
+    <div class="type-grid">
+      <div class="type-block">
+        <div class="type-meta">Display / Headings — Cormorant Garamond</div>
+        <div class="type-display">Crafted with <em>precision.</em></div>
+        <div class="type-h2">Premium Finishes</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:rgba(37,43,40,0.45);margin-bottom:6px;">Elegant Interiors</div>
+        <div class="type-spec">300 Light · 400 Regular · Italic for emphasis</div>
+      </div>
+      <div class="type-block">
+        <div class="type-meta">Body / UI — Jost</div>
+        <div class="type-ui">Services · Portfolio · Contact</div>
+        <div class="type-body">We deliver premium painting and property services across South Florida, combining European craftsmanship with meticulous attention to detail on every surface.</div>
+        <div style="margin-top:1rem;font-size:12px;font-weight:500;letter-spacing:0.06em;">Request a Consultation</div>
+        <div class="type-spec">300 Light · 400 Regular · 500 Medium</div>
+      </div>
+    </div>
+    <div class="quote-block">
+      <div class="quote-text">"Every surface is a canvas. Every space, a statement."</div>
+      <div class="quote-attr">Paint &amp; Property Services — Brand Voice</div>
+    </div>
+  </div>
+
+  <!-- 05 UI COMPONENTS -->
+  <div class="section">
+    <div class="section-label">05 — UI Components</div>
+    <div class="comp-wrap">
+      <div class="comp-card">
+        <div style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(37,43,40,0.35);margin-bottom:1rem;">Buttons</div>
+        <button class="btn-p" style="background:var(--charcoal);color:var(--off-white);margin-right:10px;margin-bottom:10px;">Get a Quote</button>
+        <button class="btn-o" style="border:1px solid rgba(37,43,40,0.3);color:var(--charcoal);margin-bottom:10px;">Portfolio</button><br>
+        <button class="btn-p" style="background:var(--blush);color:#fff;margin-right:10px;margin-bottom:10px;">Book Consultation</button>
+        <button class="btn-p" style="background:var(--teal-dark);color:#D4E8E9;">Our Services</button>
+      </div>
+      <div class="comp-card">
+        <div style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(37,43,40,0.35);margin-bottom:1rem;">Form Fields</div>
+        <label class="input-l">Full Name</label>
+        <input class="input-s" type="text" placeholder="James Whitmore" readonly>
+        <label class="input-l">Property Address</label>
+        <input class="input-s" type="text" placeholder="123 Collins Ave, Miami" readonly>
+      </div>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="svc-num">01</div>
+        <div class="svc-title">Interior Painting</div>
+        <div class="svc-desc">Premium finishes for living spaces, from matte to high-gloss using European-grade materials.</div>
+      </div>
+      <div class="svc-card" style="background:var(--charcoal);">
+        <div class="svc-num" style="color:var(--blush);opacity:0.35;">02</div>
+        <div class="svc-title" style="color:var(--off-white);">Property Refresh</div>
+        <div class="svc-desc" style="color:rgba(232,227,220,0.45);">Full transformation including surface prep, priming, and flawless application.</div>
+      </div>
+      <div class="svc-card" style="background:var(--teal-dark);">
+        <div class="svc-num" style="color:var(--teal-light);opacity:0.35;">03</div>
+        <div class="svc-title" style="color:#D4E8E9;">Exterior Works</div>
+        <div class="svc-desc" style="color:rgba(212,232,233,0.5);">Weather-resistant coatings built for South Florida's climate demands.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 WEB PREVIEW -->
+  <div class="section">
+    <div class="section-label">06 — Web Application Preview</div>
+    <div style="border:1px solid rgba(37,43,40,0.15);overflow:hidden;">
+      <div class="nav-bar">
+        <div class="brand-name-lockup on-dark" style="font-size:17px;letter-spacing:0.1em;">Paint &amp; Property Services</div>
+        <ul class="nav-links">
+          <li class="act">Services</li>
+          <li>Portfolio</li>
+          <li>About</li>
+          <li>Contact</li>
+        </ul>
+        <div class="nav-cta-btn">Free Quote</div>
+      </div>
+      <div class="hero">
+        <div class="hero-circle" style="width:220px;height:220px;top:-60px;right:-40px;"></div>
+        <div class="hero-circle" style="width:300px;height:300px;bottom:-80px;left:35%;background:var(--teal-light);opacity:0.05;"></div>
+        <div class="hero-eyebrow">South Florida's Premium Choice</div>
+        <div class="hero-h">Surfaces that<br>speak <em>volumes.</em></div>
+        <div class="hero-sub">From Broward to Palm Beach — we transform properties with meticulous craftsmanship and premium-grade finishes.</div>
+        <div class="hero-btns">
+          <button class="btn-p" style="background:var(--blush);color:#fff;">Request a Quote</button>
+          <span class="hero-link">View Portfolio →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 07 USAGE RULES -->
+  <div class="section">
+    <div class="section-label">07 — Usage Rules</div>
+    <div class="rules-grid">
+      <div class="rule-block rule-do">
+        <div class="rule-icon-circle" style="background:var(--teal-dark);color:#D4E8E9;">✓</div>
+        <div class="rule-title" style="color:var(--teal-dark);">Brand name in one colour only</div>
+        <div class="rule-text">Whether on light, dark, or teal — the full name reads as a single consistent colour. Never segment it.</div>
+      </div>
+      <div class="rule-block">
+        <div class="rule-icon-circle" style="background:var(--blush);color:#fff;">✕</div>
+        <div class="rule-title" style="color:var(--blush);">No Blush on logo or brand name</div>
+        <div class="rule-text">Champagne Blush is an accent for buttons, links, and tags. It never colours the brand name or logo mark.</div>
+      </div>
+      <div class="rule-block rule-do">
+        <div class="rule-icon-circle" style="background:var(--teal-dark);color:#D4E8E9;">✓</div>
+        <div class="rule-title" style="color:var(--teal-dark);">Off-White as the resting canvas</div>
+        <div class="rule-text">Default all pages and documents to Off-White. Colour surfaces sparingly — Charcoal and Deep Teal for emphasis only.</div>
+      </div>
+      <div class="rule-block">
+        <div class="rule-icon-circle" style="background:var(--blush);color:#fff;">✕</div>
+        <div class="rule-title" style="color:var(--blush);">Don't stack accent colours</div>
+        <div class="rule-text">Never use Blush and Sage Teal as competing accents in the same block. One supporting tone per section.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 08 COLOR STRIP -->
+  <div class="section">
+    <div class="section-label">08 — Brand Color Strip</div>
+    <div class="color-strip">
+      <div class="strip-seg" style="background:var(--charcoal);"></div>
+      <div class="strip-seg" style="background:var(--off-white);border-top:1px solid rgba(37,43,40,0.1);border-bottom:1px solid rgba(37,43,40,0.1);"></div>
+      <div class="strip-seg" style="background:var(--blush);"></div>
+      <div class="strip-seg" style="background:var(--teal-dark);"></div>
+      <div class="strip-seg" style="background:var(--teal-light);"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);text-align:center;margin-top:8px;">
+      <div style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(37,43,40,0.35);">Primary</div>
+      <div style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(37,43,40,0.35);">Background</div>
+      <div style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(37,43,40,0.35);">Accent</div>
+      <div style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(37,43,40,0.35);">Secondary</div>
+      <div style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(37,43,40,0.35);">Supporting</div>
+    </div>
+  </div>
+
+  <div style="border-top:1px solid rgba(37,43,40,0.12);padding-top:1.75rem;display:flex;justify-content:space-between;align-items:center;">
+    <div class="brand-name-lockup" style="font-size:15px;letter-spacing:0.1em;">Paint &amp; Property Services</div>
+    <div style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(37,43,40,0.3);">Brand Guidelines · v2.0 · 2025</div>
+  </div>
+
+</div>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" width="760" height="240">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#162A19"/>
+      <stop offset="100%" stop-color="#0C1510"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4A85A"/>
+      <stop offset="100%" stop-color="#B87E2A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="760" height="240" fill="url(#bg)" rx="5"/>
+
+  <!-- Subtle inner frame -->
+  <rect x="8" y="8" width="744" height="224" fill="none" stroke="#C4913E" stroke-width="0.4" stroke-opacity="0.2" rx="3"/>
+
+  <!-- Gold icon square -->
+  <rect x="44" y="58" width="56" height="56" rx="4" fill="url(#goldGrad)"/>
+
+  <!-- P letterform in icon -->
+  <rect x="55" y="68" width="7" height="36" fill="#121C14" rx="1"/>
+  <!-- P bowl outer -->
+  <path d="M62,68 L75,68 C84,68 90,73 90,79 C90,85 84,90 75,90 L62,90 Z" fill="#121C14"/>
+  <!-- P bowl inner cutout -->
+  <path d="M62,73 L73,73 C79,73 83,75.5 83,79 C83,82.5 79,85 73,85 L62,85 Z" fill="url(#goldGrad)"/>
+
+  <!-- Thin vertical gold rule separating icon from wordmark -->
+  <rect x="124" y="55" width="0.8" height="110" fill="#C4913E" rx="0.4" opacity="0.5"/>
+
+  <!-- PAINT & PROPERTY SERVICES wordmark -->
+  <!-- Main line -->
+  <text x="143" y="108"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-weight="400"
+    font-size="44"
+    fill="#F7F2E8"
+    letter-spacing="1">Paint &amp;</text>
+
+  <!-- Italic accent word -->
+  <text x="143" y="150"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-style="italic"
+    font-weight="400"
+    font-size="30"
+    fill="#C4913E"
+    letter-spacing="1">Property Services</text>
+
+  <!-- Sub label -->
+  <text x="145" y="172"
+    font-family="Arial, Helvetica, sans-serif"
+    font-weight="400"
+    font-size="9"
+    fill="#8FA998"
+    letter-spacing="5">SOUTH FLORIDA</text>
+
+  <!-- Gold rule -->
+  <rect x="143" y="182" width="545" height="1" fill="#C4913E" rx="0.5" opacity="0.55"/>
+
+  <!-- Tagline -->
+  <text x="143" y="199"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="8.5"
+    fill="#5A7060"
+    letter-spacing="3.5">RESIDENTIAL  ·  COMMERCIAL  ·  BROWARD  ·  MIAMI-DADE  ·  PALM BEACH</text>
+</svg>
